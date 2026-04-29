@@ -1,7 +1,9 @@
-import { useState } from 'react'
+
 import data from './data/languages'
+import Card from './components/Card'
 
 function App() {
+
   return (
     <>
       <header>
@@ -9,22 +11,36 @@ function App() {
       </header>
       <hr />
 
+      <Card data={data} />
 
-      {data.map((language) => {
-        const [descriptionIsVisible, setDescriptionIsVisible] = useState(false);
-        const toggleDescription = () => setDescriptionIsVisible(!descriptionIsVisible)
 
-        return (
-          <div className="card" key={language.id}>
-            <button onClick={toggleDescription} className={descriptionIsVisible ? "active" : ""}>{language.title}</button>
-
-            {descriptionIsVisible === true && (
-              <div className="card-text">{language.description}</div>)}
-          </div>
-        )
-      })}
     </>
   )
 }
 
 export default App
+
+
+/*
+
+{*.map( ()=>(
+  
+
+
+  ))}
+  
+  <div className="card">
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  
+  
+  
+  
+  */
+
