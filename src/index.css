@@ -1,0 +1,16 @@
+.card {
+    border: 1px solid grey;
+    max-width: 400px;
+    max-width: 600px;
+    padding: 2rem;
+    margin: 1rem;
+
+    .card-text {
+        margin-top: 2rem;
+    }
+
+    button.active  {
+        background-color: grey;
+        color: bisque;
+    }
+}

@@ -2,8 +2,6 @@ import { useState } from 'react'
 import data from './data/languages'
 
 function App() {
-
-
   return (
     <>
       <header>
@@ -11,13 +9,20 @@ function App() {
       </header>
       <hr />
 
-      <div className="tab-header">
-        {data.map((language) => (
-          <button key={language.id}>{language.title}</button>
-      // <div className="card">{language.description}</div>
-        ))}
-      </div>
 
+      {data.map((language) => {
+        const [descriptionIsVisible, setDescriptionIsVisible] = useState(false);
+        const toggleDescription = () => setDescriptionIsVisible(!descriptionIsVisible)
+
+        return (
+          <div className="card" key={language.id}>
+            <button onClick={toggleDescription} className={descriptionIsVisible ? "active" : ""}>{language.title}</button>
+
+            {descriptionIsVisible === true && (
+              <div className="card-text">{language.description}</div>)}
+          </div>
+        )
+      })}
     </>
   )
 }
