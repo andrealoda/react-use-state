@@ -7,16 +7,24 @@ export default function Card({ data }) {
 
     return (
         <>
+
             {data.map((language) => (
-                <div className="card" key={language.id}>
+                <div className="card">
+                    <div key={language.id}>
+                        <button onClick={() => setSelectedId(language.id)} className={`glass-card ${selectedId === language.id ? "active" : ""}`}>
+                            {language.title}
+                        </button>
 
-                    <button onClick={() => setSelectedId(language.id)} className={selectedId === language.id ? "active" : ""}>
-                        {language.title}
-                    </button>
-
-                    {selectedId === language.id && (<div className="card-text">{language.description}</div>)}
+                    </div>
                 </div>
             ))}
+
+            {data.find((language) => language.id === selectedId) && (
+
+                <div className="card-text">
+                    {data.find((language) => language.id === selectedId).description}
+                </div>
+            )}
         </>
 
     )

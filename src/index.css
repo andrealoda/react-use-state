@@ -1,16 +1,36 @@
-.card {
-    border: 1px solid grey;
+.wrapper {
     max-width: 400px;
     max-width: 600px;
     padding: 2rem;
     margin: 1rem;
 
-    .card-text {
-        margin-top: 2rem;
+    button {
+        padding: 1rem;
+        border-radius: 0.5rem;
     }
 
-    button.active  {
+
+    button.active {
         background-color: grey;
         color: bisque;
     }
+}
+
+.card {
+    display: inline-block;
+    margin: 0.5rem;
+}
+
+.card-text {
+    margin-top: 2rem;
+    
+}
+
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05); /* Sfondo quasi invisibile */
+  backdrop-filter: blur(10px);           /* Sfocatura dello sfondo */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Bordo sottile "luce" */
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Ombra morbida */
 }
