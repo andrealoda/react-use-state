@@ -10,10 +10,11 @@ function App() {
         <h1>Learn Web development</h1>
       </header>
       <hr />
-      <div className="wrapper glass-card" >
-        <Card data={data} />
-      </div>
-
+      <main>
+        <div className="wrapper glass-card" >
+          <Card data={data} />
+        </div>
+      </main>
     </>
   )
 }
